@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jyotirdeep Wellness (OPC) Pvt Ltd | Infrastructure & Procurement</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary: #0a192f; --secondary: #d4af37; --accent: #28a745; --bg-light: #f4f7fa; --text-light: #e6f1ff; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: #fff; color: #333; line-height: 1.6; }
+        
+        /* Navigation */
+        .nav-bar { background: var(--primary); color: white; padding: 15px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; border-bottom: 3px solid var(--secondary); }
+        .nav-brand { font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--secondary); }
+
+        /* Corporate Hero Section */
+        header { 
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: white; padding: 120px 20px; text-align: center;
+        }
+        .logo-box { margin-bottom: 20px; }
+        .logo-box img { max-width: 180px; border-radius: 10px; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        
+        .badge-top { background: var(--accent); color: white; padding: 10px 25px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 25px; display: inline-block; }
+        header h1 { font-size: 3.2rem; margin: 10px 0; line-height: 1.2; text-transform: uppercase; font-weight: 900; }
+        header p { font-size: 1.2rem; max-width: 900px; margin: 20px auto; color: var(--text-light); font-weight: 300; }
+        
+        /* Business Stats */
+        .stats-grid { background: white; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding: 40px 10%; gap: 30px; margin-top: -60px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); border-radius: 15px; width: 85%; margin-left: auto; margin-right: auto; position: relative; z-index: 2; border-bottom: 5px solid var(--secondary); }
+        .stat-card { text-align: center; border-right: 1px solid #eee; }
+        .stat-card:last-child { border: none; }
+        .stat-card h3 { font-size: 2.2rem; color: var(--primary); margin: 0; }
+        .stat-card p { font-weight: bold; color: #666; margin-top: 5px; font-size: 0.85rem; }
+
+        .container { max-width: 1200px; margin: auto; padding: 80px 20px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; position: relative; display: inline-block; text-transform: uppercase; }
+        .section-title h2::after { content: ''; width: 80px; height: 4px; background: var(--secondary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* Service Cards */
+        .services-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-box { background: var(--bg-light); padding: 50px 30px; border-radius: 20px; border: 1px solid #e1e8ef; transition: 0.5s; cursor: pointer; text-align: center; }
+        .service-box:hover { background: var(--primary); color: white; transform: translateY(-10px); }
+        .service-box i { font-size: 3rem; color: var(--secondary); margin-bottom: 25px; }
+        .service-box h3 { font-size: 1.4rem; margin-bottom: 15px; text-transform: uppercase; }
+
+        /* WhatsApp Floating */
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; z-index: 1000; box-shadow: 0 10px 20px rgba(0,0,0,0.2); text-decoration: none; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); }
+        .modal-content { background: white; margin: 10% auto; padding: 40px; width: 90%; max-width: 600px; border-radius: 20px; border-top: 8px solid var(--secondary); position: relative; animation: zoomIn 0.3s; }
+        @keyframes zoomIn { from {transform: scale(0.9); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+        .close { position: absolute; right: 20px; top: 10px; font-size: 30px; cursor: pointer; color: #999; }
+
+        /* Footer */
+        footer { background: #050c16; color: white; padding: 60px 20px; text-align: center; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: left; max-width: 1200px; margin: auto; }
+        .footer-grid h3 { color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-grid a { color: #aaa; text-decoration: none; transition: 0.3s; }
+        .footer-grid a:hover { color: var(--secondary); }
+        
+        .btn { padding: 15px 35px; border-radius: 5px; text-decoration: none; font-weight: bold; display: inline-block; text-transform: uppercase; transition: 0.3s; cursor: pointer; border: none; }
+        .btn-gold { background: var(--secondary); color: var(--primary); }
+        .btn-gold:hover { background: white; transform: scale(1.05); }
+
+        @media (max-width: 768px) { header h1 { font-size: 2rem; } .stats-grid { width: 95%; grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/917974724199" class="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<nav class="nav-bar">
+    <div class="nav-brand">Jyotirdeep Wellness (OPC) Pvt Ltd</div>
+    <div style="font-size: 0.7rem; border: 1px solid var(--secondary); padding: 5px 10px; border-radius: 4px;">CIN: U78300MP2025OPC0789</div>
+</nav>
+
+<header>
+    <div class="logo-box">
+        <img src="yashlogo.jpeg" alt="Jyotirdeep Wellness Logo">
+    </div>
+    <div class="badge-top">✓ UDYAM REGD: UDYAM-MP-24-0088538</div>
+    <h1>Modernizing <br><span style="color: var(--secondary);">Public Infrastructure</span></h1>
+    <p>"Digitizing Public Procurement & Infrastructure Services for a Modern India." Delivering excellence with precision and integrity.</p>
+    <div style="margin-top: 30px;">
+        <a href="tel:7974724199" class="btn btn-gold">Contact Director</a>
+    </div>
+</header>
+
+<div class="stats-grid">
+    <div class="stat-card"><h3>UDYAM</h3><p>REGISTERED MSME</p></div>
+    <div class="stat-card"><h3>PAN-INDIA</h3><p>SERVICE REACH</p></div>
+    <div class="stat-card"><h3>DIGITAL</h3><p>PROCUREMENT EXPERT</p></div>
+    <div class="stat-card"><h3>24/7</h3><p>CORPORATE SUPPORT</p></div>
+</div>
+
+<div class="container">
+    <div class="section-title">
+        <h2>Core Business Verticals</h2>
+        <p>Specialized solutions for Infrastructure, Logistics, and Public Branding.</p>
+    </div>
+
+    <div class="services-container">
+        <div class="service-box" onclick="openModal('civil')">
+            <i class="fas fa-city"></i>
+            <h3>Infrastructure</h3>
+            <p>Modern civil construction, structural maintenance, and large-scale public works.</p>
+        </div>
+        <div class="service-box" onclick="openModal('ads')">
+            <i class="fas fa-bullhorn"></i>
+            <h3>Advertisement</h3>
+            <p>Digital branding, wall paintings, and government awareness campaign management.</p>
+        </div>
+        <div class="service-box" onclick="openModal('vehicle')">
+            <i class="fas fa-truck-loading"></i>
+            <h3>Logistics & Hiring</h3>
+            <p>Commercial vehicle hiring and fleet management for administrative departments.</p>
+        </div>
+        <div class="service-box" onclick="openModal('supply')">
+            <i class="fas fa-boxes"></i>
+            <h3>Public Procurement</h3>
+            <p>Strategic material supply and asset management through GeM & Tenders.</p>
+        </div>
+        <div class="service-box" onclick="openModal('manpower')">
+            <i class="fas fa-user-tie"></i>
+            <h3>Professional Staffing</h3>
+            <p>Supplying skilled technical and administrative personnel for diverse sectors.</p>
+        </div>
+        <div class="service-box" onclick="openModal('amc')">
+            <i class="fas fa-tools"></i>
+            <h3>Maintenance & AMC</h3>
+            <p>Comprehensive Annual Maintenance Contracts for national government assets.</p>
+        </div>
+    </div>
+</div>
+
+<div id="serviceModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>JYOTIRDEEP GROUP</h3>
+            <p>A premier One Person Company dedicated to digitizing India's infrastructure and procurement landscape.</p>
+            <p><strong>GST:</strong> 23AAHCJ0592J1ZI</p>
+        </div>
+        <div>
+            <h3>Connect with Us</h3>
+            <p>Director: Yash Singh Patel</p>
+            <p>DIN: 11292694</p>
+            <p>Call: <a href="tel:7974724199">7974724199</a></p>
+        </div>
+        <div>
+            <h3>Corporate Office</h3>
+            <p>Madhya Pradesh, India<br>Serving Nationally Across All States</p>
+        </div>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #1a2a3a; margin: 40px 0;">
+    <p>© 2026 Jyotirdeep Wellness (OPC) Private Limited. | Modernizing India</p>
+</footer>
+
+<script>
+    const data = {
+        civil: { t: "Infrastructure Excellence", w: "Advanced civil engineering, road development, and complex structural maintenance services.", b: "We utilize modern digitizing tools for project tracking and high-quality material delivery." },
+        ads: { t: "Branding & Advertisement", w: "Full-scale advertising campaigns, digital branding, and government scheme awareness paintings.", b: "Fast execution with national visibility standards." },
+        vehicle: { t: "Vehicle Hiring Solutions", w: "Reliable commercial vehicle fleet management for government and administrative use.", b: "Ensuring 100% uptime with professional and verified operations." },
+        supply: { t: "Strategic Supply", w: "Procurement of office assets, raw materials, and industrial tools through GeM.", b: "Transparent bidding and timely pan-India delivery." },
+        manpower: { t: "Skilled Manpower", w: "Providing technical, administrative, and professional personnel to public sectors.", b: "Rigorous vetting process to ensure top-tier performance." },
+        amc: { t: "AMC Services", w: "Dedicated maintenance contracts for machinery, buildings, and electrical systems.", b: "Preventive maintenance to ensure zero business interruption." }
+    };
+    function openModal(s) {
+        const sD = data[s];
+        document.getElementById('modalBody').innerHTML = `<h2 style="color:var(--primary);">${sD.t}</h2><p><strong>Overview:</strong><br>${sD.w}</p><p><strong>Why Choose Jyotirdeep:</strong><br>${sD.b}</p><br><a href="tel:7974724199" class="btn btn-gold">Call Director</a>`;
+        document.getElementById('serviceModal').style.display = "block";
+    }
+    function closeModal() { document.getElementById('serviceModal').style.display = "none"; }
+    window.onclick = function(e) { if(e.target == document.getElementById('serviceModal')) closeModal(); }
+</script>
+
+</body>
+</html>
